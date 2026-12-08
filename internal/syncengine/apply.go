@@ -1,24 +1,32 @@
 package syncengine
 
-// applyFields installs every field on the event. Conflict policies replace
-// this function once the conflict package is wired in.
+import "github.com/shark314/edge-sync/internal/conflict"
+
 func applyFields(doc Doc, ev Event) (Doc, []Conflict) {
-	if doc.Fields == nil {
-		doc.Fields = map[string]Field{}
-	}
-	if doc.VV == nil {
-		doc.VV = map[string]uint64{}
-	}
-	for name, value := range ev.Fields {
-		doc.Fields[name] = Field{Value: value, HLC: ev.HLC, Origin: ev.Origin, Seq: ev.Seq}
-	}
-	for node, seq := range ev.Base {
-		if seq > doc.VV[node] {
-			doc.VV[node] = seq
+	in := conflict.Doc{Fields: map[string]conflict.Field{}, VV: doc.VV}
+	if doc.Fields != nil {
+		in.Fields = make(map[string]conflict.Field, len(doc.Fields))
+		for name, field := range doc.Fields {
+			in.Fields[name] = conflict.Field{
+				Value: field.Value, HLC: field.HLC, Origin: field.Origin, Seq: field.Seq,
+			}
 		}
 	}
-	if ev.Seq > doc.VV[ev.Origin] {
-		doc.VV[ev.Origin] = ev.Seq
+	out, found := conflict.Apply(in, conflict.Event{
+		Origin: ev.Origin,
+		Seq:    ev.Seq,
+		HLC:    ev.HLC,
+		Fields: ev.Fields,
+		Base:   ev.Base,
+	})
+	doc.VV = out.VV
+	doc.Fields = make(map[string]Field, len(out.Fields))
+	for name, field := range out.Fields {
+		doc.Fields[name] = Field{Value: field.Value, HLC: field.HLC, Origin: field.Origin, Seq: field.Seq}
 	}
-	return doc, nil
+	cs := make([]Conflict, len(found))
+	for i, c := range found {
+		cs[i] = Conflict{Field: c.Field, Local: c.Local, Remote: c.Remote, Policy: string(c.Policy)}
+	}
+	return doc, cs
 }
