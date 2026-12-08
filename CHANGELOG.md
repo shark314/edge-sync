@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0](https://github.com/shark314/edge-sync/compare/v0.3.0...v0.4.0) (2026-12-08)
+
+
+### Features
+
+* **conflict:** apply field merge, LWW, and manual review ([bc57b4d](https://github.com/shark314/edge-sync/commit/bc57b4ddea6bc7697d9663a681b228d3621ff02d61c6ce54d891c18b16683614)), closes [#4](https://github.com/shark314/edge-sync/issues/4)
+* **syncengine:** add the pure sync step ([af86ee0](https://github.com/shark314/edge-sync/commit/af86ee0ee317d97a04653ca7ec5e0f13e47b011b3f3fc5e1dd4c442b496622ea))
+* **syncengine:** add the pure sync step ([41caafa](https://github.com/shark314/edge-sync/commit/41caafa24902c81b578f359878169b2621cf96a8a64b0c85f9559ea0de7ea2da)), closes [#4](https://github.com/shark314/edge-sync/issues/4)
+* **transport:** add a checkpointed in-process link ([6b82681](https://github.com/shark314/edge-sync/commit/6b82681c5177e3e4033e86848dc5864bb5cf61e00d9d50499c2a77278287b127)), closes [#4](https://github.com/shark314/edge-sync/issues/4)
+
 ## [0.3.0](https://github.com/shark314/edge-sync/compare/v0.2.0...v0.3.0) (2026-12-08)
 
 
