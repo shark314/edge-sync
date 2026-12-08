@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0](https://github.com/shark314/edge-sync/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### Features
+
+* **sdk:** record an event in the caller's transaction ([7bdd906](https://github.com/shark314/edge-sync/commit/7bdd906745125eb0e5f402b3d16536ed1733fc547a19add27099779ee98f88db)), closes [#3](https://github.com/shark314/edge-sync/issues/3)
+* **store:** add the SQLite sync tables ([1794cc2](https://github.com/shark314/edge-sync/commit/1794cc237b15b3df09d24c73a4da9cc37ec2393d23c0437403307c5399873849))
+* **store:** add the SQLite sync tables ([1f0f14f](https://github.com/shark314/edge-sync/commit/1f0f14f201e915dd612608f2879e24fdcd7c2a8c5472b1454d712b7276f47329)), closes [#3](https://github.com/shark314/edge-sync/issues/3)
+
 ## [0.2.0](https://github.com/shark314/edge-sync/compare/v0.1.0...v0.2.0) (2026-12-08)
 
 
