@@ -158,3 +158,9 @@ vite.config.ts.timestamp-*
 
 # docs
 /edgesync_document_pack_docs
+
+# Go
+bin/
+*.exe
+*.test
+*.out
