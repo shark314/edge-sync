@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/shark314/edge-sync/compare/v0.4.0...v0.5.0) (2026-12-08)
+
+
+### Features
+
+* **cli:** add status, pending, and conflicts ([8eb611b](https://github.com/shark314/edge-sync/commit/8eb611b69092cfeca2ce2d4e6c97484b7c1957a4058d541656d6f0c04877f7fb))
+* **cli:** add status, pending, and conflicts ([785375c](https://github.com/shark314/edge-sync/commit/785375c542d24ac21d14e7c94f9f6bb37cf72562f94072f1b663feefe6f7e00f)), closes [#5](https://github.com/shark314/edge-sync/issues/5)
+* **sim:** check sync invariants across seeded faults ([f5c5368](https://github.com/shark314/edge-sync/commit/f5c5368170e80861ecb76fb8c19ad44dc3698c8a5cd84d071da571e5abc31097)), closes [#5](https://github.com/shark314/edge-sync/issues/5)
+
 ## [0.4.0](https://github.com/shark314/edge-sync/compare/v0.3.0...v0.4.0) (2026-12-08)
 
 
